@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>수원행차 예매페이지</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+    <style>
+        :root {
+            --primary-color: #8C1D40; /* 전통적인 왕실 자줏빛/홍색 */
+            --secondary-color: #D4AF37; /* 전통 황금색 */
+            --dark-color: #1A1A1A;
+            --light-bg: #F9F8F6;
+            --border-color: #E5E5E5;
+            --text-muted: #777777;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+        }
+
+        body {
+            background-color: #F5F5F3;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            letter-spacing: -0.5px;
+            text-decoration: none;
+        }
+
+        /* 상단 버튼 스타일 */
+        .header-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .header-btn {
+            padding: 8px 16px;
+            border: 1px solid var(--primary-color);
+            background-color: #ffffff;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .header-btn:hover {
+            background-color: var(--primary-color);
+            color: #ffffff;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 30px;
+        }
+
+        /* 왼쪽 콘텐츠 영역 */
+        .content-left {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            height: fit-content;
+        }
+
+        .event-title-area {
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 15px;
+        }
+
+        .event-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #111;
+            line-height: 1.4;
+        }
+
+        .event-info-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .poster-wrapper {
+            width: 100%;
+        }
+
+        .poster-placeholder {
+            width: 100%;
+            aspect-ratio: 1 / 1.414;
+            background: linear-gradient(135deg, #2c3e50, #000000);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            border: 1px solid rgba(0,0,0,0.1);
+            background-image: url('https://images.unsplash.com/photo-1598583488731-1647a4ba7ff0?auto=format&fit=crop&w=600&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .poster-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            border-radius: 8px;
+        }
+        .poster-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .info-table th, .info-table td {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.95rem;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .info-table th {
+            color: var(--text-muted);
+            width: 90px;
+            font-weight: 600;
+        }
+
+        .info-table td {
+            color: #333;
+            font-weight: 500;
+        }
+        .info-table td ul {
+            padding-left: 20px;
+            margin-top: 5px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        /* 탭 메뉴 */
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid var(--border-color);
+            margin-top: 20px;
+        }
+
+        .tab-button {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .tab-button.active {
+            color: var(--primary-color);
+        }
+
+        .tab-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+
+        .tab-content {
+            padding: 30px 0;
+        }
+        .tab-panel {
+            display: none;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+
+        .notice-box {
+            background-color: var(--light-bg);
+            border-left: 4px solid var(--primary-color);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 20px;
+        }
+
+        .notice-box ul, .tab-panel ul {
+            padding-left: 20px;
+            font-size: 0.95rem;
+            color: #444;
+            line-height: 1.8;
+        }
+        .tab-panel ul li { margin-bottom: 8px; }
+
+        .refund-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        .refund-table th, .refund-table td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+        }
+        .refund-table th { background-color: var(--light-bg); font-weight: 600; }
+
+        /* 오른쪽 예매 사이드바 */
+        .content-right {
+            position: sticky;
+            top: 90px;
+            height: calc(100vh - 120px);
+            overflow-y: auto;
+        }
+
+        .content-right::-webkit-scrollbar { width: 6px; }
+        .content-right::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
+
+        .booking-widget {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 25px rgba(0,0,0,0.06);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .widget-header {
+            background-color: var(--dark-color);
+            color: #fff;
+            padding: 15px 20px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .widget-step {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .step-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #111;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .step-title span {
+            background-color: var(--primary-color);
+            color: #fff;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        /* 폼 요소 공통 */
+        .input-group {
+            margin-bottom: 12px;
+        }
+        .input-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        .req-mark {
+            color: #d9534f;
+            margin-left: 2px;
+        }
+        .form-input, .form-select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* 커스텀 셀렉트 */
+        .custom-select-wrapper {
+            position: relative;
+            width: 100%;
+            margin-top: 5px;
+            user-select: none;
+        }
+        .custom-select-trigger {
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: #fff;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+        .custom-select-trigger:focus-within { border-color: var(--primary-color); }
+        .custom-select-trigger .arrow { font-size: 0.8rem; color: #999; }
+        
+        .custom-options {
+            position: absolute;
+            top: 100%; left: 0; right: 0;
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            margin-top: 5px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            z-index: 10;
+            display: none;
+            list-style: none;
+            max-height: 220px;
+            overflow-y: auto;
+        }
+        .custom-options.open { display: block; }
+        .custom-option {
+            padding: 12px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.95rem;
+        }
+        .custom-option:last-child { border-bottom: none; }
+        .custom-option:hover:not(.disabled) { background: var(--light-bg); }
+        
+        .seat-text.highlight { color: var(--primary-color); font-weight: 600; }
+        .custom-option.disabled { color: #aaaaaa; cursor: not-allowed; font-style: italic; }
+        .custom-option.disabled .seat-text { color: #aaaaaa; font-weight: normal; }
+
+        /* 달력 스타일링 */
+        .calendar-container {
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 10px;
+        }
+        .calendar-header { display: flex; justify-content: space-between; align-items: center; font-weight: 700; margin-bottom: 10px; padding: 0 5px; }
+        .calendar-btn { background: none; border: none; cursor: pointer; font-weight: bold; padding: 5px; }
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; font-size: 0.85rem; }
+        .day-name { font-weight: 600; color: var(--text-muted); padding-bottom: 5px; }
+        .day-name:first-child { color: #d9534f; }
+        .day-name:last-child { color: #0275d8; }
+        .calendar-day { padding: 8px 0; cursor: pointer; border-radius: 4px; font-weight: 500; }
+        .calendar-day:hover:not(.empty) { background-color: #eee; }
+        .calendar-day.active { background-color: var(--primary-color); color: #fff !important; font-weight: 700; }
+        .calendar-day.disabled { color: #ccc; cursor: not-allowed; pointer-events: none; }
+
+        /* 인원 및 국적 선택 */
+        .radio-group { margin-bottom: 15px; display: flex; gap: 15px; font-size: 0.95rem; }
+        .radio-group label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+        
+        .qty-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--border-color); }
+        .qty-row:last-child { border-bottom: none; }
+        .qty-label { font-size: 0.9rem; }
+        .qty-price { font-size: 0.8rem; color: var(--text-muted); }
+        .qty-controls { display: flex; align-items: center; gap: 8px; }
+        .qty-btn { width: 28px; height: 28px; background: #fff; border: 1px solid var(--border-color); border-radius: 4px; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; }
+        .qty-input { width: 35px; text-align: center; border: 1px solid var(--border-color); height: 28px; border-radius: 4px; font-size: 0.9rem; }
+        .section-subtitle { font-size: 0.95rem; font-weight: 600; margin: 20px 0 10px 0; color: var(--primary-color); }
+        .total-qty-summary { background: var(--light-bg); padding: 15px; border-radius: 6px; margin-top: 15px; text-align: right; font-weight: 600; }
+        #country-select-container { margin-top: -5px; margin-bottom: 15px; }
+
+        /* 약관 동의 (체크박스 및 내용보기 스타일 변경) */
+        .agree-all-box {
+            padding: 15px; background: rgba(140, 29, 64, 0.05); border: 1px solid rgba(140, 29, 64, 0.1); border-radius: 6px; margin-bottom: 15px;
+        }
+        .agree-all-label {
+            display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1rem; cursor: pointer; color: var(--primary-color);
+        }
+        .agree-all-label input { width: 16px; height: 16px; accent-color: var(--primary-color); }
+        
+        .term-details {
+            background: #fff; border: 1px solid var(--border-color); border-radius: 6px; padding: 12px; margin-bottom: 10px;
+        }
+        .term-summary {
+            display: flex; justify-content: space-between; align-items: center; cursor: pointer; list-style: none; outline: none;
+        }
+        .term-summary::-webkit-details-marker { display: none; }
+        .term-label {
+            display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.9rem; cursor: pointer;
+        }
+        .term-label input { width: 15px; height: 15px; accent-color: var(--primary-color); }
+        .view-more { font-size: 0.8rem; color: #888; }
+        
+        .term-content {
+            font-size: 0.8rem; color: #555; margin-top: 12px; padding-top: 12px; border-top: 1px dashed #eee; line-height: 1.6;
+        }
+        .term-table {
+            width: 100%; border-collapse: collapse; margin-top: 10px; text-align: left; font-size: 0.75rem;
+        }
+        .term-table th, .term-table td { border: 1px solid #ddd; padding: 8px; }
+        .term-table th { background: var(--light-bg); font-weight: 600; text-align: center;}
+        
+        .radio-agree { display: flex; gap: 15px; margin-top: 10px; font-size: 0.9rem; }
+
+        /* 하단 금액 및 예매버튼 */
+        .widget-footer { padding: 20px; background-color: var(--light-bg); }
+        .total-price-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .total-label { font-size: 1rem; font-weight: 600; }
+        .total-price { font-size: 1.5rem; font-weight: 800; color: var(--primary-color); }
+
+        .btn-booking {
+            width: 100%; background-color: var(--primary-color); color: #fff;
+            border: none; padding: 16px; font-size: 1.1rem; font-weight: 700;
+            border-radius: 6px; cursor: pointer; box-shadow: 0 4px 12px rgba(140, 29, 64, 0.2);
+            transition: background 0.2s;
+        }
+        .btn-booking:hover { background-color: #701431; }
+
+        @media (max-width: 991px) {
+            .main-container { grid-template-columns: 1fr; margin: 15px auto; gap: 20px; }
+            .event-info-grid { grid-template-columns: 1fr; gap: 20px; }
+            .poster-placeholder { max-width: 320px; margin: 0 auto; }
+            .content-right { position: static; height: auto; overflow: visible; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">수원행차</a>
+            
+            <div class="header-buttons">
+                <button class="header-btn" onclick="alert('예약확인 페이지로 이동합니다.')">예약확인</button>
+                <button class="header-btn" onclick="alert('예약취소 및 환불 페이지로 이동합니다.')">예약취소(환불)</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        
+        <!-- 왼쪽 상세 정보 섹션 -->
+        <section class="content-left">
+            <div class="event-title-area">
+                <h1 class="event-title">수원행차</h1>
+            </div>
+
+            <div class="event-info-grid">
+                <div class="poster-wrapper">
+                    <div class="poster-placeholder">
+                        <div class="poster-content">
+                            <div style="font-size: 24px; font-weight: bold; color: #fff; margin-bottom: 10px;">수원행차</div>
+                            <div style="font-size: 14px; color: #eee;">특별한 투어버스 경험</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="info-details">
+                    <table class="info-table">
+                        <tr>
+                            <th>운영기간</th>
+                            <td>매주 화요일 ~ 일요일(상시 운영) / 매주 월요일 휴무</td>
+                        </tr>
+                        <tr>
+                            <th>운영시간</th>
+                            <td>10:00 - 17:00</td>
+                        </tr>
+                        <tr>
+                            <th>운영안내</th>
+                            <td>
+                                이용료(시범운영기간 한정)
+                                <ul>
+                                    <li>좌석 : 15인석, 12인석(휠체어 탑승 가능 챠량)</li>
+                                    <li>예매 : 온라인-좌석 전석 / 현장판매 : 잔여석(탑승시 확인 및 결제)<br>
+                                        <span style="font-size: 0.85rem; color:var(--text-muted);">(수원행차는 매표소를 이용하지 않고 탑승버스에서 결제 진행)</span>
+                                    </li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>탑승장소</th>
+                            <td>연무대 출발</td>
+                        </tr>
+                        <tr>
+                            <th>주소</th>
+                            <td>경기도 수원시 팔달구 행궁로 11(남창동)</td>
+                        </tr>
+                        <tr>
+                            <th>전화</th>
+                            <td>수원문화재단 관광운영팀 (031-290-3634)</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 하단 안내 탭 메뉴 -->
+            <div class="tabs">
+                <button class="tab-button active" onclick="switchTab(0)">안내가이드</button>
+                <button class="tab-button" onclick="switchTab(1)">운행구간</button>
+                <button class="tab-button" onclick="switchTab(2)">취소/환불규정</button>
+            </div>
+
+            <div class="tab-content">
+                <!-- 탭 1. 안내가이드 -->
+                <div class="tab-panel active" id="tab-0">
+                    <div class="notice-box">
+                        <ul>
+                            <li>12인승 버스 차량에 한해 수동 휠체어 1대까지 탑승이 가능합니다. (휠체어 탑승 예정시 사전에 관광운영팀(031-290-3634)으로 반드시 문의해 주시길 바랍니다.)</li>
+                            <li>수원행차 노선 특성상 안전한 운행을 위해 눈이나 비가 많이 오는 날(호우/대설 등)에는 운행하지 않습니다.</li>
+                            <li>미세먼지 경보 및 비상저감조치 발령 시에는 현장 상황에 따라 운행이 대체ㆍ단축되거나 중단될 수 있으므로 출발전 사전 확인 바랍니다.</li>
+                            <li>본 버스는 순환 셔틀 방식으로 운영되어 자유로이 승ㆍ하차가 가능하나, 탑승객이 많아 만석일 경우 현장 상황에 따라 재탑승이 어려울 수 있습니다.</li>
+                            <li>혼잡한 도로 상황으로 버스 통행이 불가능하거나 안전사고가 우려될 경우, 현장 상황에 따라 사전 고지 없이 운행 노선이 일부 변경되거나 운행이 중지 될 수 있습니다.</li>
+                            <li>날씨 및 도로 상황 등으로 인해 운행이 중단될 경우 환불 처리되며, 탑승 시간 및 날짜 변경은 불가능 합니다.<br>
+                                <span style="font-size: 0.85rem; color:var(--text-muted);">(시범운영기간 이후 유료화 전환시 예매사이트에서 환불신청 / 현장 환불 불가)</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 탭 2. 운행구간 -->
+                <div class="tab-panel" id="tab-1">
+                    <ul>
+                        <li><strong>1코스 :</strong> 연무대 - 수원화성박물관 - 화성행궁 - 팔달문 - 가족여성회관, 부국원 - 구 경기도청 - 서장대 - 남포루 - 성신사 - 화서문 - 행리단길 - 수원시립미술관 - 통닭거리 - 수원시미디어센터, 남수헌 - 연무대 도착<br>
+                        <span style="font-size: 0.85rem; color:var(--text-muted);">※ 주말의 경우 (화서문 - 수원전통문화관 - 수원시립미술관)으로 변경</span></li>
+                        <li style="margin-top: 15px;"><strong>2코스 :</strong> 연무대 - 화홍사랑채 - 성신사 - 남포루 - 서장대 - 구 부국원 - 팔달문 - 통닭거리 - 수원시미디어센터, 남수헌 - 연무대 도착</li>
+                    </ul>
+                </div>
+
+                <!-- 탭 3. 취소/환불규정 -->
+                <div class="tab-panel" id="tab-2">
+                    <p style="margin-bottom: 10px; font-weight:600;">- 올바른 예약문화 정착을 위해 예매취소 시 아래 규정이 적용됩니다.</p>
+                    <table class="refund-table">
+                        <thead>
+                            <tr>
+                                <th>취소일</th>
+                                <th>취소수수료</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>예매 당일 및 이용일 5일 전 0시간 전</td>
+                                <td>취소수수료 없음</td>
+                            </tr>
+                            <tr>
+                                <td>이용일 4일 ~ 이용일 2일 전</td>
+                                <td>결제 금액의 10%</td>
+                            </tr>
+                            <tr>
+                                <td>이용일 1일 전</td>
+                                <td>결제 금액의 20%</td>
+                            </tr>
+                            <tr>
+                                <td>이용일 당일 ~ 운영 시작시간 전</td>
+                                <td>결제 금액의 30%</td>
+                            </tr>
+                            <tr>
+                                <td>운영 시작시간 이후</td>
+                                <td>100% (환불불가)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <ul>
+                        <li>예매, 취소 관련문의는 문화재단 관광운영팀(031-290-3634)로 문의바랍니다.</li>
+                        <li><strong>시범운영기간동안은 해당 사항 없음</strong></li>
+                        <li>탑승시각 경과 후, 환불 불가</li>
+                        <li>미 이용 티켓 환불 불가</li>
+                        <li>환불은 고객의 계좌로 환불 또는 신용카드 취소 등의 절차를 거친 후 환불되며 온라인 예매 사이트를 통해서 신청해야 합니다. (주말, 공휴일 등의 경우 평일에 환불이 진행됨)</li>
+                        <li>차량점검 및 기상 악화시, 승객의 안전을 위해 부득이하게 운영불가시 예고없이 미운영되며 이 경우, 전액 환불됩니다.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 오른쪽 예매 모듈 -->
+        <section class="content-right">
+            <div class="booking-widget">
+                <!-- 변경됨: 투어 예매하기 -->
+                <div class="widget-header">
+                    <span>투어 예매하기</span>
+                </div>
+                
+                <!-- STEP 1: 투어일 선택 -->
+                <div class="widget-step">
+                    <div class="step-title"><span>1</span> 투어일 선택</div>
+                    <div class="calendar-container">
+                        <div class="calendar-header">
+                            <button class="calendar-btn">&lt;</button>
+                            <span>2026년 6월</span>
+                            <button class="calendar-btn">&gt;</button>
+                        </div>
+                        <div class="calendar-grid">
+                            <div class="day-name">일</div><div class="day-name">월</div><div class="day-name">화</div><div class="day-name">수</div><div class="day-name">목</div><div class="day-name">금</div><div class="day-name">토</div>
+                            <div class="calendar-day disabled"></div><div class="calendar-day disabled">1</div><div class="calendar-day disabled">2</div><div class="calendar-day disabled">3</div><div class="calendar-day disabled">4</div><div class="calendar-day disabled">5</div><div class="calendar-day disabled">6</div>
+                            <div class="calendar-day disabled">7</div><div class="calendar-day disabled">8</div><div class="calendar-day disabled">9</div><div class="calendar-day disabled">10</div><div class="calendar-day disabled">11</div><div class="calendar-day disabled">12</div><div class="calendar-day disabled">13</div>
+                            <div class="calendar-day disabled">14</div><div class="calendar-day disabled">15</div><div class="calendar-day disabled">16</div><div class="calendar-day disabled">17</div><div class="calendar-day disabled">18</div><div class="calendar-day disabled">19</div><div class="calendar-day active">20</div>
+                            <div class="calendar-day" style="color: #d9534f;">21</div><div class="calendar-day disabled">22</div><div class="calendar-day">23</div><div class="calendar-day">24</div><div class="calendar-day">25</div><div class="calendar-day">26</div><div class="calendar-day" style="color: #0275d8;">27</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 2: 회차 선택 (커스텀 셀렉트 박스 적용) -->
+                <div class="widget-step">
+                    <div class="step-title">
+                        <span>2</span> 회차 선택 
+                        <small style="font-size: 0.85rem; font-weight: 500; color: var(--primary-color); margin-left: 5px;">(금일 운영 코스 : 1코스)</small>
+                    </div>
+                    
+                    <div class="custom-select-wrapper" id="custom-round-select">
+                        <div class="custom-select-trigger">
+                            <div class="selected-text" style="color: #999;">회차를 선택해주세요</div>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <ul class="custom-options">
+                            <li class="custom-option disabled">
+                                <span class="time-text">1회차 : 10:00</span>
+                                <span class="seat-text">(잔여 15/15석) 예약마감</span>
+                            </li>
+                            <li class="custom-option">
+                                <span class="time-text">2회차 : 11:00</span>
+                                <span class="seat-text highlight">(잔여 12/15석)</span>
+                            </li>
+                            <li class="custom-option">
+                                <span class="time-text">3회차 : 13:00</span>
+                                <span class="seat-text highlight">(잔여 10/15석)</span>
+                            </li>
+                            <li class="custom-option">
+                                <span class="time-text">4회차 : 14:00</span>
+                                <span class="seat-text highlight">(잔여 10/12석)</span>
+                            </li>
+                            <li class="custom-option disabled">
+                                <span class="time-text">5회차 : 15:00</span>
+                                <span class="seat-text">(잔여 12/12석) 예약마감</span>
+                            </li>
+                            <li class="custom-option">
+                                <span class="time-text">6회차 : 16:00</span>
+                                <span class="seat-text highlight">(잔여 5/15석)</span>
+                            </li>
+                            <li class="custom-option">
+                                <span class="time-text">7회차 : 17:00</span>
+                                <span class="seat-text highlight">(잔여 8/15석)</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- STEP 3: 예매자 정보 (필수입력 항목 적용) -->
+                <div class="widget-step">
+                    <div class="step-title"><span>3</span> 예매자 정보</div>
+                    
+                    <div class="input-group">
+                        <label class="input-label">예약자 이름<span class="req-mark">*</span></label>
+                        <input type="text" class="form-input" placeholder="이름을 입력해주세요">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">휴대폰 번호<span class="req-mark">*</span></label>
+                        <input type="tel" class="form-input" placeholder="- 없이 숫자만 입력">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">이메일 주소<span class="req-mark">*</span></label>
+                        <input type="email" class="form-input" placeholder="example@email.com">
+                    </div>
+                    
+                    <div class="section-subtitle">인원선택</div>
+                    <div class="radio-group">
+                        <label><input type="radio" name="group-type" checked> 개인</label>
+                        <label><input type="radio" name="group-type"> 단체</label>
+                    </div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 15px;">
+                        (개인 최대 4인 / 단체 : 탑승 버스 최대 인원까지)
+                    </div>
+
+                    <div class="section-subtitle">국적선택</div>
+                    <div class="radio-group">
+                        <label><input type="radio" name="nationality" value="domestic" checked onchange="toggleNationality()"> 내국인</label>
+                        <label><input type="radio" name="nationality" value="foreigner" onchange="toggleNationality()"> 외국인</label>
+                    </div>
+                    
+                    <div id="country-select-container" style="display: none;">
+                        <select class="form-select" id="country-select">
+                            <option value="">나라 선택 (Select Country)</option>
+                            <option value="AF">دری / پښتو (Afghanistan / 아프가니스탄)</option>
+                            <option value="AL">Shqip (Albania / 알바니아)</option>
+                            <option value="DZ">العربية (Algeria / 알제리)</option>
+                            <option value="AD">Català (Andorra / 안도라)</option>
+                            <option value="AO">Português (Angola / 앙골라)</option>
+                            <option value="AG">English (Antigua and Barbuda / 앤티가 바부다)</option>
+                            <option value="AR">Español (Argentina / 아르헨티나)</option>
+                            <option value="AM">Հայերեն (Armenia / 아르메니아)</option>
+                            <option value="AU">English (Australia / 호주)</option>
+                            <option value="AT">Deutsch (Austria / 오스트리아)</option>
+                            <option value="AZ">Azərbaycan (Azerbaijan / 아제르바이잔)</option>
+                            <option value="BS">English (Bahamas / 바하마)</option>
+                            <option value="BH">العربية (Bahrain / 바레인)</option>
+                            <option value="BD">বাংলা (Bangladesh / 방글라데시)</option>
+                            <option value="BB">English (Barbados / 바베이도스)</option>
+                            <option value="BY">Беларуская (Belarus / 벨라루스)</option>
+                            <option value="BE">Nederlands / Français (Belgium / 벨기에)</option>
+                            <option value="BZ">English (Belize / 벨리즈)</option>
+                            <option value="BJ">Français (Benin / 베냉)</option>
+                            <option value="BT">རྫོང་ཁ (Bhutan / 부탄)</option>
+                            <option value="BO">Español (Bolivia / 볼리비아)</option>
+                            <option value="BA">Bosanski (Bosnia and Herzegovina / 보스니아 헤르체고비나)</option>
+                            <option value="BW">English / Setswana (Botswana / 보츠와나)</option>
+                            <option value="BR">Português (Brazil / 브라질)</option>
+                            <option value="BN">Bahasa Melayu (Brunei / 브루나이)</option>
+                            <option value="BG">Български (Bulgaria / 불가리아)</option>
+                            <option value="BF">Français (Burkina Faso / 부르키나파소)</option>
+                            <option value="BI">Kirundi / Français (Burundi / 부룬디)</option>
+                            <option value="CV">Português (Cabo Verde / 카보베르데)</option>
+                            <option value="KH">ភាសាខ្មែរ (Cambodia / 캄보디아)</option>
+                            <option value="CM">Français / English (Cameroon / 카메룬)</option>
+                            <option value="CA">English / Français (Canada / 캐나다)</option>
+                            <option value="CF">Français (Central African Republic / 중앙아프리카 공화국)</option>
+                            <option value="TD">Français / العربية (Chad / 차드)</option>
+                            <option value="CL">Español (Chile / 칠레)</option>
+                            <option value="CN">简体中文 (China / 중국)</option>
+                            <option value="CO">Español (Colombia / 콜롬비아)</option>
+                            <option value="KM">العربية / Français (Comoros / 코모로)</option>
+                            <option value="CG">Français (Congo / 콩고)</option>
+                            <option value="CR">Español (Costa Rica / 코스타리카)</option>
+                            <option value="HR">Hrvatski (Croatia / 크로아티아)</option>
+                            <option value="CU">Español (Cuba / 쿠바)</option>
+                            <option value="CY">Ελληνικά / Türkçe (Cyprus / 키프로스)</option>
+                            <option value="CZ">Čeština (Czechia / 체코)</option>
+                            <option value="DK">Dansk (Denmark / 덴마크)</option>
+                            <option value="DJ">Français / العربية (Djibouti / 지부티)</option>
+                            <option value="DM">English (Dominica / 도미니카)</option>
+                            <option value="DO">Español (Dominican Republic / 도미니카 공화국)</option>
+                            <option value="EC">Español (Ecuador / 에콰도르)</option>
+                            <option value="EG">العربية (Egypt / 이집트)</option>
+                            <option value="SV">Español (El Salvador / 엘살바도르)</option>
+                            <option value="GQ">Español / Français (Equatorial Guinea / 적도 기니)</option>
+                            <option value="ER">ትግርኛ / العربية (Eritrea / 에리트레아)</option>
+                            <option value="EE">Eesti (Estonia / 에스토니아)</option>
+                            <option value="SZ">English / SiSwati (Eswatini / 에스와티니)</option>
+                            <option value="ET">አማርኛ (Ethiopia / 에티오피아)</option>
+                            <option value="FJ">English / Fijian (Fiji / 피지)</option>
+                            <option value="FI">Suomi / Svenska (Finland / 핀란드)</option>
+                            <option value="FR">Français (France / 프랑스)</option>
+                            <option value="GA">Français (Gabon / 가봉)</option>
+                            <option value="GM">English (Gambia / 감비아)</option>
+                            <option value="GE">ქართული (Georgia / 조지아)</option>
+                            <option value="DE">Deutsch (Germany / 독일)</option>
+                            <option value="GH">English (Ghana / 가나)</option>
+                            <option value="GR">Ελληνικά (Greece / 그리스)</option>
+                            <option value="GD">English (Grenada / 그레나다)</option>
+                            <option value="GT">Español (Guatemala / 과테말라)</option>
+                            <option value="GN">Français (Guinea / 기니)</option>
+                            <option value="GW">Português (Guinea-Bissau / 기니비사우)</option>
+                            <option value="GY">English (Guyana / 가이아나)</option>
+                            <option value="HT">Français / Kreyòl Ayisyen (Haiti / 아이티)</option>
+                            <option value="HN">Español (Honduras / 온두라스)</option>
+                            <option value="HU">Magyar (Hungary / 헝가리)</option>
+                            <option value="IS">Íslenska (Iceland / 아이슬란드)</option>
+                            <option value="IN">हिन्दी / English (India / 인도)</option>
+                            <option value="ID">Bahasa Indonesia (Indonesia / 인도네시아)</option>
+                            <option value="IR">فارسی (Iran / 이란)</option>
+                            <option value="IQ">العربية / کوردی (Iraq / 이라크)</option>
+                            <option value="IE">Gaeilge / English (Ireland / 아일랜드)</option>
+                            <option value="IL">עברית / العربية (Israel / 이스라엘)</option>
+                            <option value="IT">Italiano (Italy / 이탈리아)</option>
+                            <option value="JM">English (Jamaica / 자메이카)</option>
+                            <option value="JP">日本語 (Japan / 일본)</option>
+                            <option value="JO">العربية (Jordan / 요르단)</option>
+                            <option value="KZ">Қазақ тілі / Русский (Kazakhstan / 카자흐스탄)</option>
+                            <option value="KE">Swahili / English (Kenya / 케냐)</option>
+                            <option value="KI">English / Gilbertese (Kiribati / 키리바시)</option>
+                            <option value="KW">العربية (Kuwait / 쿠웨이트)</option>
+                            <option value="KG">Кыргызча / Русский (Kyrgyzstan / 키르기스스탄)</option>
+                            <option value="LA">ພາສາລາວ (Laos / 라오스)</option>
+                            <option value="LV">Latviešu (Latvia / 라트비아)</option>
+                            <option value="LB">العربية (Lebanon / 레바논)</option>
+                            <option value="LS">English / Sesotho (Lesotho / 레소토)</option>
+                            <option value="LR">English (Liberia / 라이베리아)</option>
+                            <option value="LY">العربية (Libya / 리비아)</option>
+                            <option value="LI">Deutsch (Liechtenstein / 리히텐슈타인)</option>
+                            <option value="LT">Lietuvių (Lithuania / 리투아니아)</option>
+                            <option value="LU">Lëtzebuergesch / Français (Luxembourg / 룩셈부르크)</option>
+                            <option value="MG">Malagasy / Français (Madagascar / 마다가스카르)</option>
+                            <option value="MW">English / Chichewa (Malawi / 말라위)</option>
+                            <option value="MY">Bahasa Melayu (Malaysia / 말레이시아)</option>
+                            <option value="MV">ދިވެހި (Maldives / 몰디브)</option>
+                            <option value="ML">Français (Mali / 말리)</option>
+                            <option value="MT">Malti / English (Malta / 몰타)</option>
+                            <option value="MH">English / Marshallese (Marshall Islands / 마셜 제도)</option>
+                            <option value="MR">العربية (Mauritania / 모리타니)</option>
+                            <option value="MU">English / Français (Mauritius / 모리셔스)</option>
+                            <option value="MX">Español (Mexico / 멕시코)</option>
+                            <option value="FM">English (Micronesia / 미크로네시아)</option>
+                            <option value="MD">Română (Moldova / 몰도바)</option>
+                            <option value="MC">Français (Monaco / 모나코)</option>
+                            <option value="MN">Монгол хэл (Mongolia / 몽골)</option>
+                            <option value="ME">Crnogorski (Montenegro / 몬테네그로)</option>
+                            <option value="MA">العربية / الأمازيغية (Morocco / 모로코)</option>
+                            <option value="MZ">Português (Mozambique / 모잠비크)</option>
+                            <option value="MM">မြန်မာစာ (Myanmar / 미얀마)</option>
+                            <option value="NA">English (Namibia / 나미비아)</option>
+                            <option value="NR">English / Nauruan (Nauru / 나우루)</option>
+                            <option value="NP">नेपाली (Nepal / 네팔)</option>
+                            <option value="NL">Nederlands (Netherlands / 네덜란드)</option>
+                            <option value="NZ">English / Māori (New Zealand / 뉴질랜드)</option>
+                            <option value="NI">Español (Nicaragua / 니카라과)</option>
+                            <option value="NE">Français (Niger / 니제르)</option>
+                            <option value="NG">English (Nigeria / 나이지리아)</option>
+                            <option value="MK">Македонски (North Macedonia / 북마케도니아)</option>
+                            <option value="NO">Norsk (Norway / 노르웨이)</option>
+                            <option value="OM">العربية (Oman / 오만)</option>
+                            <option value="PK">اردو / English (Pakistan / 파키스탄)</option>
+                            <option value="PW">English / Palauan (Palau / 팔라우)</option>
+                            <option value="PS">العربية (Palestine / 팔레스타인)</option>
+                            <option value="PA">Español (Panama / 파나마)</option>
+                            <option value="PG">English / Tok Pisin (Papua New Guinea / 파푸아뉴기니)</option>
+                            <option value="PY">Español / Guaraní (Paraguay / 파라과이)</option>
+                            <option value="PE">Español (Peru / 페루)</option>
+                            <option value="PH">Filipino / English (Philippines / 필리핀)</option>
+                            <option value="PL">Polski (Poland / 폴란드)</option>
+                            <option value="PT">Português (Portugal / 포르투갈)</option>
+                            <option value="QA">العربية (Qatar / 카타르)</option>
+                            <option value="RO">Română (Romania / 루마니아)</option>
+                            <option value="RU">Русский (Russia / 러시아)</option>
+                            <option value="RW">Kinyarwanda / English (Rwanda / 르완다)</option>
+                            <option value="KN">English (Saint Kitts and Nevis / 세인트키츠 네비스)</option>
+                            <option value="LC">English (Saint Lucia / 세인트루시아)</option>
+                            <option value="VC">English (Saint Vincent / 세인트빈센트 그레나딘)</option>
+                            <option value="WS">Gagana Samoa / English (Samoa / 사모아)</option>
+                            <option value="SM">Italiano (San Marino / 산마리노)</option>
+                            <option value="ST">Português (Sao Tome and Principe / 상투메 프린시페)</option>
+                            <option value="SA">العربية (Saudi Arabia / 사우디아라비아)</option>
+                            <option value="SN">Français (Senegal / 세네갈)</option>
+                            <option value="RS">Српски (Serbia / 세르비아)</option>
+                            <option value="SC">English / Français (Seychelles / 세이셸)</option>
+                            <option value="SL">English (Sierra Leone / 시에라리온)</option>
+                            <option value="SG">English / Melayu / 中文 / தமிழ் (Singapore / 싱가포르)</option>
+                            <option value="SK">Slovenčina (Slovakia / 슬로바키아)</option>
+                            <option value="SI">Slovenščina (Slovenia / 슬로베니아)</option>
+                            <option value="SB">English (Solomon Islands / 솔로몬 제도)</option>
+                            <option value="SO">Soomaali / العربية (Somalia / 소말리아)</option>
+                            <option value="ZA">English / Afrikaans / Zulu (South Africa / 남아프리카 공화국)</option>
+                            <option value="SS">English (South Sudan / 남수단)</option>
+                            <option value="ES">Español (Spain / 스페인)</option>
+                            <option value="LK">සිංහල / தமிழ் (Sri Lanka / 스리랑카)</option>
+                            <option value="SD">العربية / English (Sudan / 수단)</option>
+                            <option value="SR">Nederlands (Suriname / 수리남)</option>
+                            <option value="SE">Svenska (Sweden / 스웨덴)</option>
+                            <option value="CH">Deutsch / Français / Italiano (Switzerland / 스위스)</option>
+                            <option value="SY">العربية (Syria / 시리아)</option>
+                            <option value="TW">繁體中文 (Taiwan / 대만)</option>
+                            <option value="TJ">Тоҷикӣ / Русский (Tajikistan / 타지키스탄)</option>
+                            <option value="TZ">Swahili / English (Tanzania / 탄자니아)</option>
+                            <option value="TH">ไทย (Thailand / 태국)</option>
+                            <option value="TL">Tetun / Português (Timor-Leste / 동티모르)</option>
+                            <option value="TG">Français (Togo / 토고)</option>
+                            <option value="TO">Tongan / English (Tonga / 통가)</option>
+                            <option value="TT">English (Trinidad and Tobago / 트리니다드 토바고)</option>
+                            <option value="TN">العربية (Tunisia / 튀니지)</option>
+                            <option value="TR">Türkçe (Turkey / 튀르키예)</option>
+                            <option value="TM">Türkmençe (Turkmenistan / 투르크메니스탄)</option>
+                            <option value="TV">English / Tuvaluan (Tuvalu / 투발루)</option>
+                            <option value="UG">English / Swahili (Uganda / 우간다)</option>
+                            <option value="UA">Українська (Ukraine / 우크라이나)</option>
+                            <option value="AE">العربية (United Arab Emirates / 아랍에미리트)</option>
+                            <option value="UK">English (United Kingdom / 영국)</option>
+                            <option value="US">English (United States / 미국)</option>
+                            <option value="UY">Español (Uruguay / 우루과이)</option>
+                            <option value="UZ">Oʻzbekcha / Русский (Uzbekistan / 우즈베키스탄)</option>
+                            <option value="VU">Bislama / English / Français (Vanuatu / 바누아투)</option>
+                            <option value="VA">Italiano / Latina (Vatican City / 바티칸)</option>
+                            <option value="VE">Español (Venezuela / 베네수엘라)</option>
+                            <option value="VN">Tiếng Việt (Vietnam / 베트남)</option>
+                            <option value="YE">العربية (Yemen / 예멘)</option>
+                            <option value="ZM">English (Zambia / 잠비아)</option>
+                            <option value="ZW">English / Shona (Zimbabwe / 짐바브웨)</option>
+                        </select>
+                    </div>
+
+                    <div class="qty-row">
+                        <div>
+                            <div class="qty-label">성인</div>
+                            <div class="qty-price">10,000원</div>
+                        </div>
+                        <div class="qty-controls">
+                            <button class="qty-btn">-</button>
+                            <input type="text" class="qty-input" value="0" readonly>
+                            <button class="qty-btn">+</button>
+                        </div>
+                    </div>
+                    <div class="qty-row">
+                        <div>
+                            <div class="qty-label">어린이 (만12세이하)</div>
+                            <div class="qty-price">5,000원</div>
+                        </div>
+                        <div class="qty-controls">
+                            <button class="qty-btn">-</button>
+                            <input type="text" class="qty-input" value="0" readonly>
+                            <button class="qty-btn">+</button>
+                        </div>
+                    </div>
+                    <div class="qty-row">
+                        <div>
+                            <div class="qty-label">청소년 (만18세이하)</div>
+                            <div class="qty-price">7,000원</div>
+                        </div>
+                        <div class="qty-controls">
+                            <button class="qty-btn">-</button>
+                            <input type="text" class="qty-input" value="0" readonly>
+                            <button class="qty-btn">+</button>
+                        </div>
+                    </div>
+
+                    <div class="section-subtitle">할인</div>
+                    <div class="qty-row">
+                        <div>
+                            <div class="qty-label">군경</div>
+                            <div class="qty-price">5,000원</div>
+                        </div>
+                        <div class="qty-controls">
+                            <button class="qty-btn">-</button>
+                            <input type="text" class="qty-input" value="0" readonly>
+                            <button class="qty-btn">+</button>
+                        </div>
+                    </div>
+                    <div class="qty-row">
+                        <div>
+                            <div class="qty-label">장애인</div>
+                            <div class="qty-price">5,000원</div>
+                        </div>
+                        <div class="qty-controls">
+                            <button class="qty-btn">-</button>
+                            <input type="text" class="qty-input" value="0" readonly>
+                            <button class="qty-btn">+</button>
+                        </div>
+                    </div>
+                    <div class="qty-row">
+                        <div>
+                            <div class="qty-label">국가유공자</div>
+                            <div class="qty-price">5,000원</div>
+                        </div>
+                        <div class="qty-controls">
+                            <button class="qty-btn">-</button>
+                            <input type="text" class="qty-input" value="0" readonly>
+                            <button class="qty-btn">+</button>
+                        </div>
+                    </div>
+
+                    <div class="total-qty-summary">
+                        총 <span style="color:var(--primary-color);">0</span>명 &nbsp;&nbsp;|&nbsp;&nbsp; 0원
+                    </div>
+                </div>
+
+                <!-- STEP 4: 약관동의 (전체 체크 기능 및 내용 업데이트) -->
+                <div class="widget-step">
+                    <div class="step-title"><span>4</span> 약관동의</div>
+                    
+                    <div class="agree-all-box">
+                        <label class="agree-all-label">
+                            <input type="checkbox" id="check-all" onchange="toggleAllTerms()">
+                            <span>위 약관에 모두 동의합니다.</span>
+                        </label>
+                    </div>
+
+                    <details class="term-details">
+                        <summary class="term-summary">
+                            <label class="term-label" onclick="event.stopPropagation()">
+                                <input type="checkbox" class="term-check">
+                                <span>[필수] 개인정보 수집 및 이용 동의</span>
+                            </label>
+                            <span class="view-more">내용보기 ▼</span>
+                        </summary>
+                        <div class="term-content">
+                            예매자 확인 및 예매처리를 위해 아래와 같이 개인정보를 수집·이용 합니다. 동의를 거부하실 수 있으며, 이 경우 서비스 이용이 제한될 수 있습니다.
+                            <table class="term-table">
+                                <tr>
+                                    <th style="width: 30%;">수집·이용 목적</th>
+                                    <td>서비스 제공을 위한 예약자 확인 및 예약처리</td>
+                                </tr>
+                                <tr>
+                                    <th>수집항목</th>
+                                    <td>예약자정보 (이름, 휴대폰번호, 이메일 주소)</td>
+                                </tr>
+                                <tr>
+                                    <th>보유 및 이용기간</th>
+                                    <td>개인정보 이용목적 달성 시까지<br>(단, 관계 법령의 규정에 의해 보존의 필요가 있는 경우 및 사전 동의를 득한 경우 해당 보유기간까지)</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </details>
+
+                    <details class="term-details">
+                        <summary class="term-summary">
+                            <label class="term-label" onclick="event.stopPropagation()">
+                                <input type="checkbox" class="term-check">
+                                <span>[필수] 개인정보 제3자 제공 동의</span>
+                            </label>
+                            <span class="view-more">내용보기 ▼</span>
+                        </summary>
+                        <div class="term-content">
+                            수원문화재단은 원칙적으로 이용자의 개인정보를 제1조(개인정보의 처리목적)에서 명시한 범위 내에서만 처리하며 정보 주체의 사전 없이 제3자에게 제공하지 않습니다. 단, 「개인정보보호법」 제17조(개인정보의 제공) 및 제18조(개인정보의 목적 외 이용·제공 제한)와 같이 법률에 특별한 규정이 있는 경우 개인정보를 제3자에게 제공할 수 있습니다.
+                        </div>
+                    </details>
+
+                    <details class="term-details">
+                        <summary class="term-summary">
+                            <label class="term-label" onclick="event.stopPropagation()">
+                                <input type="checkbox" class="term-check">
+                                <span>[필수] 만 14세 이상 동의</span>
+                            </label>
+                            <span class="view-more">내용보기 ▼</span>
+                        </summary>
+                        <div class="term-content">
+                            만 14세 이상 동의 전문 (필수동의) 본 서비스는 전자상거래 결제 특성상 만 14세 이상만 이용 가능합니다. 만 14세 이상임을 확인합니다.
+                        </div>
+                    </details>
+
+                    <details class="term-details">
+                        <summary class="term-summary">
+                            <label class="term-label" onclick="event.stopPropagation()">
+                                <input type="checkbox" class="term-check">
+                                <span>[필수] 개인정보 위탁에 관한 사항</span>
+                            </label>
+                            <span class="view-more">내용보기 ▼</span>
+                        </summary>
+                        <div class="term-content">
+                            수원문화재단은 원활한 서비스 제공 및 이용자 편의 증진을 위하여 다음과 같이 개인정보 처리업무를 위탁하고 있으며, 관계 법령에 따라 위탁계약 체결 시 개인정보가 안전하게 관리될 수 있도록 필요한 사항을 규정하고 있습니다.<br><br>
+                            ㅇ 개인정보 위탁 현황
+                            <table class="term-table">
+                                <tr>
+                                    <th>수탁업체</th>
+                                    <th>위탁업무내용</th>
+                                    <th>처리하는 개인정보 항목</th>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: center;">(주)KSNET</td>
+                                    <td>예약결제 및 환불처리</td>
+                                    <td>성명, 연락처, 결제정보, 예약정보</td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: center;">(주)알엠테크</td>
+                                    <td>시스템 운영 및 유지관리</td>
+                                    <td>성명, 연락처, 예약정보</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </details>
+                    
+                    <div style="margin-top: 15px;">
+                        <span style="font-size: 0.9rem; font-weight: 600;">취소/환불규정 동의</span>
+                        <div class="radio-agree">
+                            <label><input type="radio" name="refund-agree"> 동의</label>
+                            <label><input type="radio" name="refund-agree" checked> 비동의</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 5: 결제 정보 -->
+                <div class="widget-step">
+                    <div class="step-title"><span>5</span> 결제 정보</div>
+                    <div style="margin-bottom: 15px;">
+                        <span style="font-size: 0.95rem; font-weight: 600;">결제수단 선택</span>
+                        <select class="form-select" style="margin-top: 5px;">
+                            <option>카드결제</option>
+                            <option>가상 계좌이체</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 6. 예매하기 버튼 -->
+                <div class="widget-footer">
+                    <div class="total-price-row">
+                        <span class="total-label">총 결제금액</span>
+                        <span class="total-price">0원</span>
+                    </div>
+                    <button class="btn-booking" onclick="alert('결제를 진행하시겠습니까?')">예매하기</button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        function switchTab(index) {
+            document.querySelectorAll('.tab-button').forEach((btn, i) => {
+                if(i === index) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-panel').forEach((panel, i) => {
+                if(i === index) panel.classList.add('active');
+                else panel.classList.remove('active');
+            });
+        }
+
+        // 국적 선택 인터랙션 함수
+        function toggleNationality() {
+            const isForeigner = document.querySelector('input[name="nationality"]:checked').value === 'foreigner';
+            const container = document.getElementById('country-select-container');
+            
+            if (isForeigner) {
+                container.style.display = 'block';
+            } else {
+                container.style.display = 'none';
+                document.getElementById('country-select').value = ''; // 내국인 재선택 시 리셋
+            }
+        }
+
+        // 전체 동의 체크박스 로직
+        function toggleAllTerms() {
+            const isChecked = document.getElementById('check-all').checked;
+            const checkboxes = document.querySelectorAll('.term-check');
+            checkboxes.forEach(cb => {
+                cb.checked = isChecked;
+            });
+        }
+
+        // 개별 체크박스 변경 시 전체 동의 체크박스 상태 업데이트
+        document.querySelectorAll('.term-check').forEach(cb => {
+            cb.addEventListener('change', function() {
+                const total = document.querySelectorAll('.term-check').length;
+                const checked = document.querySelectorAll('.term-check:checked').length;
+                document.getElementById('check-all').checked = (total === checked);
+            });
+        });
+
+        // 커스텀 셀렉트 로직 (회차 선택)
+        document.addEventListener('DOMContentLoaded', function() {
+            const selectWrapper = document.getElementById('custom-round-select');
+            const trigger = selectWrapper.querySelector('.custom-select-trigger');
+            const options = selectWrapper.querySelector('.custom-options');
+            const customOptions = selectWrapper.querySelectorAll('.custom-option:not(.disabled)');
+
+            // 트리거 클릭 시 드롭다운 열기/닫기
+            trigger.addEventListener('click', function(e) {
+                options.classList.toggle('open');
+                e.stopPropagation();
+            });
+
+            // 옵션 클릭 시 값 변경
+            customOptions.forEach(option => {
+                option.addEventListener('click', function(e) {
+                    const timeText = this.querySelector('.time-text').innerText;
+                    const seatText = this.querySelector('.seat-text').innerText;
+                    
+                    // 선택된 텍스트 조합 (시간 부분은 기본색상, 잔여석 부분만 포인트 컬러 적용)
+                    const selectedHTML = `<span style="color:var(--dark-color);">${timeText}</span> 
+                                          <span style="color:var(--primary-color); font-weight:600;">${seatText}</span>`;
+                    
+                    trigger.querySelector('.selected-text').innerHTML = selectedHTML;
+                    options.classList.remove('open');
+                    e.stopPropagation();
+                });
+            });
+
+            // 외부 클릭 시 드롭다운 닫기
+            document.addEventListener('click', function(e) {
+                if (!selectWrapper.contains(e.target)) {
+                    options.classList.remove('open');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
